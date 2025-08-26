@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# เว็บไซต์บริษัทก่อสร้าง ABC (Front-only)
 
-## Getting Started
+โปรเจ็กต์นี้เป็นเว็บไซต์นำเสนอ (Marketing / Corporate Site) สำหรับบริษัทก่อสร้าง พัฒนาโดย Next.js (App Router) + Tailwind CSS (ไม่มี backend logic / DB ตอนนี้ — เป็น Front-end ล้วนตามคำขอ "ใช้ front ทั้งโปรเจ็ค").
 
-First, run the development server:
+## โครงสร้างหน้า
+| Path | คำอธิบาย |
+|------|-----------|
+| `/` | Landing Page: Hero, บริการ, ผลงานเด่น, บทความล่าสุด, CTA |
+| `/about` | ข้อมูลบริษัท, วิสัยทัศน์, จุดเด่น |
+| `/portfolio` | ตัวอย่างผลงาน (Static Mock) |
+| `/articles` | รายการบทความ (Static Mock) |
+| `/contact` | ฟอร์มติดต่อ (ยังไม่เชื่อม backend) |
 
+## การเริ่มต้นใช้งาน
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+เปิด: http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## การแก้ไข Content
+- ปรับบริการ / ผลงาน / บทความ ในไฟล์ `app/page.tsx`
+- เปลี่ยนข้อความเกี่ยวกับบริษัท: `app/about/page.tsx`
+- เพิ่ม/ลบผลงาน: `app/portfolio/page.tsx`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ต้องการเพิ่มฟอร์ม (Quick Quote / Front Prompt)
+สร้าง component ใหม่ใน `app/components/` แล้วนำไปวางใน Hero หรือ Section อื่น (ปัจจุบันไม่มีฟอร์มเพราะสั่งใช้ front-only)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ตัวอย่างสเกลอัป (ภายหลัง):
+1. เพิ่ม API route ใน `app/api/*` เพื่อส่งอีเมล (Resend / Nodemailer)
+2. เชื่อม CMS (Contentful, Sanity, Strapi) แทน content แบบ hard-coded
+3. เพิ่ม dynamic route เช่น `/articles/[slug]` หรือ `/portfolio/[slug]`
+4. ใส่ Structured Data (JSON-LD) ใน `app/layout.tsx`
+5. เปิด i18n รองรับหลายภาษา
 
-## Learn More
+## SEO พื้นฐานที่ทำแล้ว
+- ตั้งค่า `metadata` ใน `app/layout.tsx`
+- ใช้โครงสร้าง semantic sections
 
-To learn more about Next.js, take a look at the following resources:
+## แนะนำต่อ (ถ้าจะไปต่อจาก Front-only)
+- เพิ่มระบบแบบฟอร์มจริง (Anti-spam: Honeypot / reCAPTCHA v3)
+- Image optimization (ใช้ `<Image />` พร้อมเพิ่ม alt ภาษาไทยครบ)
+- Lighthouse / Web Vitals audit
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
+ใช้เป็นโครงสำหรับปรับแต่งต่อได้อิสระ
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
